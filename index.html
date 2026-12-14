@@ -249,6 +249,8 @@
     border-radius:var(--radius-card); padding:.9rem 1.05rem; text-align:left; box-shadow:var(--shadow-deep);
   }
   .ladder-headline{font-family:var(--serif); font-size:1.1rem; font-style:italic; color:var(--gold-light); margin-bottom:.5rem;}
+  .ladder-item.revealed{transform:none !important;}
+  .page.show .family-ladder > .ladder-item:has(.ladder-video){animation:none !important;}
   .ladder-video{display:block; width:100%; max-width:13.5rem; margin:.3rem auto .9rem; border:1px solid rgba(212,175,55,.6); border-radius:8px; background:#000; box-shadow:0 8px 22px rgba(0,0,0,.45);}
   .ladder-name-line{font-size:.76rem; line-height:1.55; color:var(--cream-dim); margin:.2rem 0;}
   @media(min-width:640px){
@@ -1763,7 +1765,7 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
       },
       { side:'right',
         headline:{en:"✿ From Dhun's Heart ✿", gu:'✿ ધૂનના હૈયાની વાત ✿'},
-        video:{src:'dhun.mp4', poster:'dhun-poster.jpg', ratio:'478 / 850'},
+        video:{src:'dhun.mp4?v=2', poster:'dhun-poster.jpg', ratio:'480 / 854'},
         names:{
           en:[
             "Everyone will invite you to my Kaka's wedding, but the first right to lovingly call you to his doorstep is mine! ❤️",
@@ -1793,7 +1795,7 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
           '<div class="ladder-dot"></div>' +
           '<div class="ladder-card">' +
           '<div class="ladder-headline">' + escapeHtml(sec.headline[CURRENT_LANG]) + '</div>' +
-          (sec.video ? '<video class="ladder-video" src="' + sec.video.src + '" poster="' + sec.video.poster + '" style="aspect-ratio:' + sec.video.ratio + '" controls playsinline preload="metadata"></video>' : '') +
+          (sec.video ? '<video class="ladder-video" poster="' + sec.video.poster + '" style="aspect-ratio:' + sec.video.ratio + '" controls playsinline webkit-playsinline preload="metadata"><source src="' + sec.video.src + '" type="video/mp4"></video>' : '') +
           '<div class="ladder-names">' + namesHtml + '</div>' +
           '</div></div>';
       }).join('');
