@@ -2069,6 +2069,7 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
     }
     function showTutorial(pageId){
       if(tutorialShown[pageId]) return;
+      if(pageId === 'page-itinerary') return; /* no scratch hint on the timeline page (removed on request) */
       var anchor = null;
       if(pageId === 'page-intro') anchor = document.getElementById('toBrideGroomBtn');
       if(pageId === 'page-bride-groom') anchor = document.getElementById('toNextFromCouple');
