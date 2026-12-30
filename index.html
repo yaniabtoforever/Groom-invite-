@@ -188,13 +188,6 @@
   .bg-line > span:not(.bg-label){display:block;}
   .fit-line{max-width:100%;}
   .ladder-name-sub{font-size:.66rem; color:var(--cream-dim); opacity:.8; margin:-.15rem 0 .3rem;}
-  @media (max-width:480px){
-    .bg-card.groom{margin-right:.5rem;} .bg-card.bride{margin-left:.5rem;}
-    .bg-card{padding-left:.75rem; padding-right:.75rem;}
-    .greeting-box{padding-left:.7rem; padding-right:.7rem;}
-    .ladder-item{margin-left:1.9rem;}
-    .ladder-card{padding:.85rem .7rem;}
-  }
   .host-invite-and{display:block; font-family:var(--sans); font-style:normal; font-size:.7rem; color:var(--cream-dim); text-transform:uppercase; letter-spacing:.08em; margin:.15rem 0;}
   .host-tag{font-family:var(--sans); font-style:normal; font-size:.72rem; color:var(--cream-dim); letter-spacing:.03em; white-space:nowrap;}
   .host-invite-phrase{font-size:.8rem; color:var(--cream-dim); margin:.6rem 0 .3rem;}
@@ -654,6 +647,20 @@
     .fx{display:none;}
     .page.show .page-content > *, .page.show .cf-line, .page.show #ourGallery .gal-img, .page.show .family-ladder > *, .bless-card{animation:none !important;}
   }
+
+  /* Phones: give names more width (placed last so it overrides the base rules) */
+  @media (max-width:480px){
+    .page{padding-left:calc(.85rem + env(safe-area-inset-left)); padding-right:calc(.85rem + env(safe-area-inset-right));}
+    .greeting-box{padding-left:.6rem; padding-right:.6rem;}
+    .bg-card{padding-left:.7rem; padding-right:.7rem;}
+    .bg-card.groom{margin-left:0; margin-right:.6rem;}
+    .bg-card.bride{margin-right:0; margin-left:.6rem;}
+    .family-ladder::before{left:.55rem;}
+    .ladder-item{margin-left:1.35rem;}
+    .ladder-dot{left:-1.1rem;}
+    .ladder-card{padding:.85rem .6rem;}
+  }
+  .cf-line.hon-split .cf-hon{display:block; font-size:.78em; line-height:1.25;}
 </style>
 </head>
 <body>
@@ -788,9 +795,9 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
           <div class="host-invite-phrase" data-i18n="hostInvitePhrase">would like to invite you to the wedding of</div>
         </div>
         <div class="couple-formal">
-          <div class="cf-line cf-groom" data-i18n="coupleGroomFormal">Mr<span class="cf-dot">.</span> Yash Gori</div>
+          <div class="cf-line cf-groom" data-i18n="coupleGroomFormal"><span class="cf-hon">Mr<span class="cf-dot">.</span></span> Yash Gori</div>
           <div class="cf-amp">&amp;</div>
-          <div class="cf-line cf-bride" data-i18n="coupleBrideFormal">Ms<span class="cf-dot">.</span> Nirvi Upadhyay</div>
+          <div class="cf-line cf-bride" data-i18n="coupleBrideFormal"><span class="cf-hon">Ms<span class="cf-dot">.</span></span> Nirvi Upadhyay</div>
         </div>
         <p class="intro-sub" data-i18n="introSub">seeking blessings to begin an eternal journey together, like Shiv &amp; Parvati</p>
         <span class="quota-line" id="quotaText"></span>
@@ -986,13 +993,13 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
   /* ---------- Language / i18n ---------- */
   var CURRENT_LANG = 'en';
   var TR = {
-    coupleGroomFormal:{en:'Mr<span class="cf-dot">.</span> Yash Gori', gu:'ચિ<span class="cf-dot">.</span> યશ ગોરી'},
+    coupleGroomFormal:{en:'<span class="cf-hon">Mr<span class="cf-dot">.</span></span> Yash Gori', gu:'<span class="cf-hon">ચિ<span class="cf-dot">.</span></span> યશ ગોરી'},
     hostInviteLine1:{en:'Chetnaben Chandrakantbhai Gori', gu:'ગં.સ્વ. ચેતનાબેન ચંદ્રકાંતભાઈ ગોરી'},
     hostInviteLine2:{en:'Jayshreeben Manishbhai Gori', gu:'અ.સૌ. જયશ્રીબેન મનીષભાઈ ગોરી'},
     hostInviteAnd:{en:'and', gu:'અને'},
     hostInviteLine3:{en:'Chetnaben Dineshbhai Soni', gu:'ગં.સ્વ. ચેતનાબેન દિનેશભાઈ સોની'},
     hostInvitePhrase:{en:'would like to invite you to the wedding of', gu:'તમને લગ્નમાં પધારવા હાર્દિક આમંત્રણ આપે છે'},
-    coupleBrideFormal:{en:'Ms<span class="cf-dot">.</span> Nirvi Upadhyay', gu:'ચિ<span class="cf-dot">.</span> સૌ<span class="cf-dot">.</span> કા<span class="cf-dot">.</span> નિર્વી ઉપાધ્યાય'},
+    coupleBrideFormal:{en:'<span class="cf-hon">Ms<span class="cf-dot">.</span></span> Nirvi Upadhyay', gu:'<span class="cf-hon">ચિ<span class="cf-dot">.</span> સૌ<span class="cf-dot">.</span> કા<span class="cf-dot">.</span></span> નિર્વી ઉપાધ્યાય'},
     introSub:{en:'seeking blessings to begin an eternal journey together, like Shiv & Parvati', gu:'શિવ-પાર્વતિ સમાન પવિત્ર દામ્પત્ય જીવનના શાશ્વત પ્રવાસના આરંભે આશીર્વાદના અભિલાષી'},
     dear:{en:'Dear', gu:'પ્રિય'},
     toBrideGroomBtn:{en:'Meet the Bride and Groom', gu:'વર-કન્યાને મળો'},
@@ -1789,14 +1796,14 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
         }
       },
       { side:'right',
-        headline:{en:'✿ Mama no Tahuko ✿', gu:'✿ મામાનો ટહુકો ✿'}, prose:true,
+        headline:{en:'✿\u00a0Mama no Tahuko\u00a0✿', gu:'✿\u00a0મામાનો ટહુકો\u00a0✿'}, prose:true,
         names:{
           en:["It's our Mama's wedding, we'll have loads of fun and mischief!", 'Do come early too, and let us celebrate together!', '— Bhavya & Madalsa'],
           gu:['લગ્ન છે મારા મામાના, ધમાલ-મસ્તી બહુ કરીશું,', 'તમે પણ વહેલા પધારજો, સાથે મળીને મોજ કરીશું!', 'લિ. ભવ્ય અને મદાલસા']
         }
       },
       { side:'left',
-        headline:{en:"✿ From Dhun's Heart ✿", gu:'✿ ધૂનના હૈયાની વાત ✿'}, prose:true,
+        headline:{en:"✿\u00a0From Dhun's Heart\u00a0✿", gu:'✿\u00a0ધૂનના હૈયાની વાત\u00a0✿'}, prose:true,
         video:{src:'dhun.mp4?v=2', poster:'dhun-poster.jpg', ratio:'480 / 854'},
         names:{
           en:[
@@ -2444,38 +2451,44 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
   if(!document.documentElement.classList.contains('guest-link')){ setTimeout(function(){ window.__logoDraw(); },500); }
 })();
 
-  /* Keep each important name on one line: shrink it a little to fit its box,
-     and only let it wrap if it would need to get smaller than 62%.
-     Names inside the same box all share one size, so lists stay even. */
+  /* Keep each important name on one line.
+     A name may shrink by at most 2pt (2.7px). If it still doesn't fit:
+     - couple names: the title (Mr./Ms./ચિ./ચિ. સૌ. કા.) steps onto its own line,
+     - anything else: it wraps, at the most 2pt smaller size.
+     Names in the same box share one size so lists stay even. */
   (function(){
-    var SOLO  = '.cf-line, .bg-name, .ladder-headline';
-    var GROUP = [['.host-invite-names', '.host-invite-names > span:not(.host-invite-and)'],
-                 ['.bg-card', '.bg-line > span:not(.bg-label)'],
-                 ['.ladder-names', '.fit-line']];
-    var MIN = 0.62;
-    function need(el){                      /* scale needed to fit, 1 = fits */
+    var CAP = 2.7;
+    var GROUPS = [['.couple-formal', '.cf-line', true],
+                  ['.host-invite-names', '.host-invite-names > span:not(.host-invite-and)'],
+                  ['.bg-card', '.bg-name'],
+                  ['.bg-card', '.bg-line > span:not(.bg-label)'],
+                  ['.ladder-card', '.ladder-headline'],
+                  ['.ladder-names', '.fit-line']];
+    function measure(el){
       el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
-      var avail = el.clientWidth; if(!avail) return null;
-      var w = el.scrollWidth; return w <= avail + 0.5 ? 1 : avail / w * 0.98;
+      var base = parseFloat(getComputedStyle(el).fontSize), avail = el.clientWidth, w = el.scrollWidth;
+      if(!avail) return null;
+      return {el:el, base:base, req: w <= avail + 0.5 ? base : base * avail / w * 0.985};
     }
-    function apply(el, scale){
-      if(scale === null) return;
-      if(scale < MIN){ el.style.whiteSpace = 'normal'; return; }
-      if(scale < 1){
-        var base = parseFloat(getComputedStyle(el).fontSize);
-        el.style.fontSize = (base * scale).toFixed(2) + 'px';
-        if(el.scrollWidth > el.clientWidth + 0.5) el.style.fontSize = (base * scale * 0.97).toFixed(2) + 'px';
+    function fitGroup(els, canSplit){
+      els.forEach(function(el){ el.classList.remove('hon-split'); });
+      var m = els.map(measure).filter(Boolean); if(!m.length) return;
+      if(canSplit && m.some(function(x){ return x.req < x.base - CAP; })){
+        els.forEach(function(el){ el.classList.add('hon-split'); });
+        m = els.map(measure).filter(Boolean);
       }
+      var size = Math.min.apply(null, m.map(function(x){ return Math.max(x.req, x.base - CAP); }));
+      m.forEach(function(x){
+        var sz = Math.min(x.base, size);
+        if(sz < x.base - 0.05) x.el.style.fontSize = sz.toFixed(2) + 'px';
+        x.el.style.whiteSpace = (x.req >= sz - 0.05) ? 'nowrap' : 'normal';
+      });
     }
     function fitNames(){
       var page = document.querySelector('.page.active'); if(!page) return;
-      page.querySelectorAll(SOLO).forEach(function(el){ apply(el, need(el)); });
-      GROUP.forEach(function(g){
+      GROUPS.forEach(function(g){
         page.querySelectorAll(g[0]).forEach(function(box){
-          var els = Array.prototype.slice.call(box.querySelectorAll(g[1]));
-          var scales = els.map(need), ok = scales.filter(function(x){ return x !== null && x >= MIN; });
-          var common = ok.length ? Math.min.apply(null, ok) : 1;
-          els.forEach(function(el, i){ apply(el, scales[i] === null ? null : (scales[i] < MIN ? scales[i] : common)); });
+          fitGroup(Array.prototype.slice.call(box.querySelectorAll(g[1])), !!g[2]);
         });
       });
     }
