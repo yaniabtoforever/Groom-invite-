@@ -184,6 +184,17 @@
   .greeting-box .quota-line{display:block; margin-top:.6rem; color:var(--gold-light); font-style:italic; font-size:.95rem;}
   .host-invite{margin:.9rem 0; padding-top:.8rem; border-top:1px dashed rgba(212,175,55,.3);}
   .host-invite-names{font-family:var(--serif); font-style:italic; font-size:1.05rem; color:var(--gold-light); line-height:1.5;}
+  .host-invite-names > span:not(.host-invite-and){display:block;}
+  .bg-line > span:not(.bg-label){display:block;}
+  .fit-line{max-width:100%;}
+  .ladder-name-sub{font-size:.66rem; color:var(--cream-dim); opacity:.8; margin:-.15rem 0 .3rem;}
+  @media (max-width:480px){
+    .bg-card.groom{margin-right:.5rem;} .bg-card.bride{margin-left:.5rem;}
+    .bg-card{padding-left:.75rem; padding-right:.75rem;}
+    .greeting-box{padding-left:.7rem; padding-right:.7rem;}
+    .ladder-item{margin-left:1.9rem;}
+    .ladder-card{padding:.85rem .7rem;}
+  }
   .host-invite-and{display:block; font-family:var(--sans); font-style:normal; font-size:.7rem; color:var(--cream-dim); text-transform:uppercase; letter-spacing:.08em; margin:.15rem 0;}
   .host-tag{font-family:var(--sans); font-style:normal; font-size:.72rem; color:var(--cream-dim); letter-spacing:.03em; white-space:nowrap;}
   .host-invite-phrase{font-size:.8rem; color:var(--cream-dim); margin:.6rem 0 .3rem;}
@@ -769,7 +780,7 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
         <p id="greetingText">Dear Guest,</p>
         <div class="host-invite">
           <div class="host-invite-names">
-            <span data-i18n="hostInviteLine1">Chetnaben Chandrakantbhai Gori</span><br>
+            <span data-i18n="hostInviteLine1">Chetnaben Chandrakantbhai Gori</span>
             <span data-i18n="hostInviteLine2">Jayshreeben Manishbhai Gori</span>
             <span class="host-invite-and" data-i18n="hostInviteAnd">and</span>
             <span data-i18n="hostInviteLine3">Chetnaben Dineshbhai Soni</span>
@@ -1771,21 +1782,21 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
         }
       },
       { side:'left',
-        headline:{en:'Our Little Hosts', gu:'નાનકડા નિમંત્રકો'},
+        headline:{en:'Our Little Hosts', gu:'નાનકડા નિમંત્રકો'}, prose:true,
         names:{
           en:['Nidhi, Krisha, Isha, Diya, Radhika, Bhumi, Khushi, Pari, Mahek, Harshvardhan, Dheer, Kavya, Moksh, Kabir, Kiyan'],
           gu:['નીધી, ક્રીષા, ઈશા, દીયા, રાધીકા, ભૂમી, ખુશી, પરી, મહેક, હર્ષવર્ધન, ધીર, કાવ્ય, મોક્ષ, કબીર, કિયાન']
         }
       },
       { side:'right',
-        headline:{en:'✿ Mama no Tahuko ✿', gu:'✿ મામાનો ટહુકો ✿'},
+        headline:{en:'✿ Mama no Tahuko ✿', gu:'✿ મામાનો ટહુકો ✿'}, prose:true,
         names:{
           en:["It's our Mama's wedding, we'll have loads of fun and mischief!", 'Do come early too, and let us celebrate together!', '— Bhavya & Madalsa'],
           gu:['લગ્ન છે મારા મામાના, ધમાલ-મસ્તી બહુ કરીશું,', 'તમે પણ વહેલા પધારજો, સાથે મળીને મોજ કરીશું!', 'લિ. ભવ્ય અને મદાલસા']
         }
       },
       { side:'left',
-        headline:{en:"✿ From Dhun's Heart ✿", gu:'✿ ધૂનના હૈયાની વાત ✿'},
+        headline:{en:"✿ From Dhun's Heart ✿", gu:'✿ ધૂનના હૈયાની વાત ✿'}, prose:true,
         video:{src:'dhun.mp4?v=2', poster:'dhun-poster.jpg', ratio:'480 / 854'},
         names:{
           en:[
@@ -1810,16 +1821,21 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
       var wasEmpty = container.children.length === 0;
       container.innerHTML = FAMILY.map(function(sec){
         var namesHtml = sec.names[CURRENT_LANG].map(function(line){
-          return '<div class="ladder-name-line">' + escapeHtml(line) + '</div>';
+          if(!sec.prose){
+            var dash = line.indexOf(' – ');
+            if(dash > 0) return '<div class="ladder-name-line fit-line">' + escapeHtml(line.slice(0, dash)) + '</div><div class="ladder-name-sub">' + escapeHtml(line.slice(dash + 1)) + '</div>';
+          }
+          return '<div class="ladder-name-line' + (sec.prose ? '' : ' fit-line') + '">' + escapeHtml(line) + '</div>';
         }).join('');
         return '<div class="ladder-item ' + sec.side + '">' +
           '<div class="ladder-dot"></div>' +
           '<div class="ladder-card">' +
-          '<div class="ladder-headline">' + escapeHtml(sec.headline[CURRENT_LANG]) + '</div>' +
+          '<div class="ladder-headline fit-line">' + escapeHtml(sec.headline[CURRENT_LANG]) + '</div>' +
           (sec.video ? '<video class="ladder-video" poster="' + sec.video.poster + '" style="aspect-ratio:' + sec.video.ratio + '" controls playsinline webkit-playsinline preload="metadata"><source src="' + sec.video.src + '" type="video/mp4"></video>' : '') +
           '<div class="ladder-names">' + namesHtml + '</div>' +
           '</div></div>';
       }).join('');
+      if(window.fitNames) setTimeout(window.fitNames, 0);
       if(wasEmpty) observeLadderReveal();
       else container.querySelectorAll('.ladder-item').forEach(function(el){ el.classList.add('revealed'); });
     }
@@ -2174,6 +2190,7 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
       });
       activeTutorial.scheduleId = setTimeout(function(){ activeTutorial.scheduleId = null; showTutorial(id); }, isInitial ? 700 : 300);
       window.scrollTo({top:0, behavior:'instant'});
+      setTimeout(function(){ if(window.fitNames) window.fitNames(); }, 60);
     }
 
     window.__setPage = setPage;
@@ -2426,6 +2443,52 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
   };
   if(!document.documentElement.classList.contains('guest-link')){ setTimeout(function(){ window.__logoDraw(); },500); }
 })();
+
+  /* Keep each important name on one line: shrink it a little to fit its box,
+     and only let it wrap if it would need to get smaller than 62%.
+     Names inside the same box all share one size, so lists stay even. */
+  (function(){
+    var SOLO  = '.cf-line, .bg-name, .ladder-headline';
+    var GROUP = [['.host-invite-names', '.host-invite-names > span:not(.host-invite-and)'],
+                 ['.bg-card', '.bg-line > span:not(.bg-label)'],
+                 ['.ladder-names', '.fit-line']];
+    var MIN = 0.62;
+    function need(el){                      /* scale needed to fit, 1 = fits */
+      el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
+      var avail = el.clientWidth; if(!avail) return null;
+      var w = el.scrollWidth; return w <= avail + 0.5 ? 1 : avail / w * 0.98;
+    }
+    function apply(el, scale){
+      if(scale === null) return;
+      if(scale < MIN){ el.style.whiteSpace = 'normal'; return; }
+      if(scale < 1){
+        var base = parseFloat(getComputedStyle(el).fontSize);
+        el.style.fontSize = (base * scale).toFixed(2) + 'px';
+        if(el.scrollWidth > el.clientWidth + 0.5) el.style.fontSize = (base * scale * 0.97).toFixed(2) + 'px';
+      }
+    }
+    function fitNames(){
+      var page = document.querySelector('.page.active'); if(!page) return;
+      page.querySelectorAll(SOLO).forEach(function(el){ apply(el, need(el)); });
+      GROUP.forEach(function(g){
+        page.querySelectorAll(g[0]).forEach(function(box){
+          var els = Array.prototype.slice.call(box.querySelectorAll(g[1]));
+          var scales = els.map(need), ok = scales.filter(function(x){ return x !== null && x >= MIN; });
+          var common = ok.length ? Math.min.apply(null, ok) : 1;
+          els.forEach(function(el, i){ apply(el, scales[i] === null ? null : (scales[i] < MIN ? scales[i] : common)); });
+        });
+      });
+    }
+    window.fitNames = fitNames;
+    var tmr; function later(ms){ clearTimeout(tmr); tmr = setTimeout(fitNames, ms || 60); }
+    window.addEventListener('resize', function(){ later(120); });
+    window.addEventListener('orientationchange', function(){ later(300); });
+    document.addEventListener('click', function(e){
+      if(e.target.closest && (e.target.closest('.lang-opt') || e.target.closest('.nav-btn') || e.target.closest('[data-target]') || e.target.closest('.ls-btn'))){ later(80); setTimeout(fitNames, 450); }
+    }, true);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ later(0); });
+    window.addEventListener('load', function(){ later(0); });
+  })();
 </script>
 </body>
 </html>
