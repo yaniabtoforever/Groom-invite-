@@ -571,16 +571,19 @@
     opacity:0; transition:opacity .4s; pointer-events:none; font-family:var(--sans);
   }
   .tutorial-tip.show{opacity:1;}
-  .page-guide{position:fixed; z-index:250; left:50%; bottom:calc(4.9rem + env(safe-area-inset-bottom)); transform:translate(-50%, 12px);
-    width:min(92vw, 23rem); display:flex; align-items:center; gap:.55rem; padding:.6rem .6rem .6rem .8rem;
-    background:var(--gold-light); color:var(--brown-darker); border-radius:10px; box-shadow:0 10px 28px rgba(0,0,0,.45);
-    font-family:var(--sans); font-size:.8rem; line-height:1.4; text-align:left; opacity:0; transition:opacity .4s ease, transform .4s ease; cursor:pointer;}
-  .page-guide.show{opacity:1; transform:translate(-50%, 0);}
-  body.lang-gu .page-guide{font-family:'Noto Sans Gujarati','Shruti','Gujarati Sangam MN',var(--sans); font-size:.82rem;}
-  .page-guide .pg-ico{font-size:1rem; color:var(--brown-darker); opacity:.7; flex-shrink:0;}
-  .page-guide .pg-txt{flex:1; min-width:0;}
-  .page-guide .pg-ok{flex-shrink:0; border:0; border-radius:6px; padding:.4rem .6rem; background:var(--brown-darker); color:var(--gold-light);
-    font:inherit; font-size:.72rem; font-weight:600; cursor:pointer; white-space:nowrap;}
+  /* guided help popups */
+  #helpBtn{position:fixed; top:calc(.9rem + env(safe-area-inset-top)); left:calc(3.6rem + env(safe-area-inset-left)); z-index:7; width:2.3rem; height:2.3rem; border-radius:50%; display:none; align-items:center; justify-content:center; background:rgba(20,10,8,.55); border:1px solid var(--gold-light); color:var(--gold-light); font:700 1.05rem/1 'Cormorant Garamond',serif; cursor:pointer; padding:0;}
+  #helpOverlay{position:fixed; inset:0; z-index:9500; display:none; align-items:center; justify-content:center; padding:1.4rem; background:rgba(8,4,3,.72); opacity:0; transition:opacity .35s ease;}
+  #helpOverlay.show{opacity:1;}
+  .help-card{width:100%; max-width:22rem; background:linear-gradient(160deg,#2b140d,#160b07); border:1px solid var(--gold-light); border-radius:1.1rem; padding:1.5rem 1.3rem 1.3rem; color:#f5e6c8; text-align:left; box-shadow:0 12px 40px rgba(0,0,0,.6); transform:translateY(12px) scale(.97); transition:transform .35s ease;}
+  #helpOverlay.show .help-card{transform:none;}
+  .help-card h3{margin:0 0 .9rem; text-align:center; color:var(--gold-light); font-size:1.25rem; font-weight:600; letter-spacing:.02em;}
+  .help-card ol{list-style:none; margin:0 0 1.2rem; padding:0; counter-reset:hs;}
+  .help-card li{counter-increment:hs; position:relative; padding:.1rem 0 .1rem 2.1rem; margin-bottom:.75rem; font-size:.98rem; line-height:1.45;}
+  .help-card li::before{content:counter(hs); position:absolute; left:0; top:.05rem; width:1.5rem; height:1.5rem; border-radius:50%; background:var(--gold-light); color:#2b140d; font-weight:700; font-size:.85rem; display:flex; align-items:center; justify-content:center;}
+  .help-card b{color:var(--gold-light); font-weight:600;}
+  .help-ok{display:block; margin:0 auto; min-width:9rem; padding:.7rem 1.6rem; border:0; border-radius:2rem; background:linear-gradient(180deg,#e9c46a,#c99a2e); color:#2b140d; font-weight:700; font-size:1rem; cursor:pointer;}
+  body.lang-gu .help-card, body.lang-gu .help-ok{font-family:'Noto Sans Gujarati','Shruti','Gujarati Sangam MN',var(--sans);}
   .tutorial-tip::after{content:''; position:absolute; bottom:-.4rem; left:50%; transform:translateX(-50%); border:.4rem solid transparent; border-top-color:var(--gold-light);}
   .tutorial-tip.below::after{bottom:auto; top:-.4rem; border-top-color:transparent; border-bottom-color:var(--gold-light);}
 
@@ -679,6 +682,8 @@
 
 <audio id="bgm" src="music.mp3" loop preload="none"></audio>
 <button type="button" id="bgmBtn" aria-label="Music on/off">&#9835;</button>
+<button id="helpBtn" type="button" aria-label="Help">?</button>
+<div id="helpOverlay" role="dialog" aria-modal="true"><div class="help-card"><h3 id="helpTitle"></h3><ol id="helpSteps"></ol><button type="button" class="help-ok" id="helpOk"></button></div></div>
 <div id="langSplash" role="dialog" aria-label="Choose language">
   <div class="ls-om">॥ શ્રી ગણેશાય નમઃ ॥</div>
   <div class="ls-names">Yash &amp; Nirvi</div>
@@ -1125,13 +1130,6 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
     evNameGrandDinner:{en:'Grand Dinner', gu:'ભવ્ય સ્વરુચિ ભોજન'},
     evSubGrandDinner:{en:'A grand royal buffet filled with gourmet delights, endless laughter, and high-energy toasts!', gu:'વિવિધ અદ્ભૂત વાનગીઓની મિજબાની સાથે ભવ્ય રાત્રિ ભોજનની મહેફિલ'},
     tapContinue:{en:'Tap to continue', gu:'આગળ વધવા ટેપ કરો'},
-    guideIntro:{en:'Welcome! Scroll down to read your invitation, then tap “Meet the Bride and Groom”.', gu:'સ્વાગત છે! આમંત્રણ વાંચવા નીચે સ્ક્રોલ કરો, પછી “વર-કન્યાને મળો” પર ટેપ કરો.'},
-    guideCouple:{en:'Meet Yash and Nirvi, and scroll down to see their photos.', gu:'યશ અને નિર્વીને મળો, અને તેમના ફોટા જોવા નીચે સ્ક્રોલ કરો.'},
-    guideTimeline:{en:'Rub your finger over each card to reveal the day, then tap “Click to See Event Details”.', gu:'દરેક કાર્ડ પર આંગળી ફેરવો એટલે દિવસ દેખાશે, પછી “કાર્યક્રમની વિગતો જોવા ક્લિક કરો” પર ટેપ કરો.'},
-    guideFamily:{en:'Meet our families. Scroll down to see everyone, and don’t miss Dhun’s video at the end.', gu:'અમારા પરિવારને મળો. સૌને જોવા નીચે સ્ક્રોલ કરો, અને છેલ્લે ધૂનનો વીડિયો જરૂર જુઓ.'},
-    guideRsvp:{en:'Let us know if you can come, then tap a venue for directions.', gu:'આપ પધારશો કે નહીં તે જણાવો, પછી રસ્તો જોવા સ્થળ પર ટેપ કરો.'},
-    guideMaps:{en:'Tap a venue to open directions in Google Maps.', gu:'રસ્તો જોવા માટે સ્થળ પર ટેપ કરો, Google Maps ખુલશે.'},
-    guideOk:{en:'Got it', gu:'સમજાયું'},
     gbPrefix:{en:'Invited: ', gu:'આમંત્રિત: '},
     gb1:{en:'Invited: <b class="gc">1 guest</b>', gu:'આમંત્રિત: <b class="gc">૧ મહેમાન</b>'},
     gb2:{en:'Invited: <b class="gc">2 members</b> of your family', gu:'આમંત્રિત: <b class="gc">આપ બન્ને</b>'},
@@ -1658,6 +1656,7 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
       lastOpenedDay = dayKey;
       buildTimelineSlides();
       tlExperience.classList.add('open');
+      setTimeout(function(){ if(tlExperience.classList.contains('open')) showHelp('timeline'); }, 700);
       var startSlide = tlScroll.querySelector('.tl-slide[data-day="' + dayKey + '"]');
       tlScroll.scrollTop = startSlide ? startSlide.offsetTop : 0;
       updateTlProgress();
@@ -2133,38 +2132,76 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
       activeTutorial.timers = [];
       if(activeTutorial.tip){ activeTutorial.tip.remove(); activeTutorial.tip = null; }
     }
-    var GUIDE_KEYS = {'page-intro':'guideIntro','page-bride-groom':'guideCouple','page-itinerary':'guideTimeline','page-family':'guideFamily','page-blessings':'guideRsvp'};
+    /* ---------- guided help pop-ups: one per page, shown once per phone, stay until "Got it / સમજાયું"; "?" reopens ---------- */
+    function helpVisible(id){ var e = document.getElementById(id); return !!(e && e.getClientRects().length); }
+    function helpTwoDays(){ return helpVisible('d1Canvas') && helpVisible('d2Canvas'); }
+    function helpTabsShown(){ var tb = document.getElementById('tlTabs'); return !!(tb && getComputedStyle(tb).display !== 'none' && tb.getClientRects().length); }
+    function helpRsvpOn(){ var f = document.getElementById('rsvpForm'); return !!(f && f.style.display !== 'none'); }
+    var HELP = {
+      'page-intro': function(){ return {
+        en:{t:'Welcome!', s:['Tap <b>♫</b> (top-left) to play or mute the music.','Tap <b>EN / ગુ</b> (top-right) to change the language.','Tap the <b>gold button</b>, or use the menu at the bottom, to go to the next page.']},
+        gu:{t:'સ્વાગત છે!', s:['સંગીત ચાલુ કે બંધ કરવા ઉપર ડાબી બાજુના <b>♫</b> પર ટેપ કરો.','ભાષા બદલવા ઉપર જમણી બાજુના <b>EN / ગુ</b> પર ટેપ કરો.','આગળના પેજ પર જવા <b>સોનેરી બટન</b> અથવા નીચેના મેનુ પર ટેપ કરો.']} }; },
+      'page-bride-groom': function(){ return {
+        en:{t:'Meet the couple', s:['Read about the groom, the bride and their families.','Tap a photo in the gallery to see it larger.','Tap the <b>gold button</b> at the bottom to see our Sacred Timeline.']},
+        gu:{t:'વર-કન્યા', s:['વર, કન્યા અને તેમના પરિવાર વિશે વાંચો.','ગેલેરીનો ફોટો મોટો જોવા તેના પર ટેપ કરો.','અમારા કાર્યક્રમો જોવા નીચેના <b>સોનેરી બટન</b> પર ટેપ કરો.']} }; },
+      'page-itinerary': function(){ var two = helpTwoDays(); return {
+        en:{t:'Reveal the dates', s:['Rub your finger over the <b>gold card</b> to reveal the date.','Then tap <b>Click to See Event Details</b> to open that day\'s programme.'].concat(two ? ['Open <b>both cards</b>. The Day 2 programme and countdown appear only after the Day 2 card is open.'] : [])},
+        gu:{t:'કાર્ડ ખોલીને જુઓ', s:['તારીખ જાણવા <b>સોનેરી કાર્ડ</b> પર આંગળી ફેરવો.','પછી તે દિવસનો કાર્યક્રમ જોવા <b>કાર્યક્રમની વિગતો જોવા ક્લિક કરો</b> પર ટેપ કરો.'].concat(two ? ['<b>બંને કાર્ડ</b> ખોલો. બીજા દિવસનો કાર્યક્રમ અને કાઉન્ટડાઉન બીજા દિવસનું કાર્ડ ખોલ્યા પછી જ દેખાશે.'] : [])} }; },
+      'timeline': function(){ var tabs = helpTabsShown(); return {
+        en:{t:'Our event timeline', s:['<b>Swipe up</b> for the next event, <b>swipe down</b> to go back.'].concat(tabs ? ['Tap <b>Day One / Day Two</b> at the top to switch days.'] : []).concat(['Tap <b>Get Directions</b> to open the venue map. Tap <b>×</b> (top-right) to close.'])},
+        gu:{t:'કાર્યક્રમની રૂપરેખા', s:['આગલા કાર્યક્રમ માટે <b>ઉપર સ્વાઇપ</b> કરો, પાછા જવા <b>નીચે સ્વાઇપ</b> કરો.'].concat(tabs ? ['દિવસ બદલવા ઉપરના <b>પહેલો દિવસ / બીજો દિવસ</b> પર ટેપ કરો.'] : []).concat(['સ્થળનો નકશો જોવા <b>દિશા નિર્દેશ મેળવો</b> પર ટેપ કરો. બંધ કરવા ઉપર જમણી બાજુના <b>×</b> પર ટેપ કરો.'])} }; },
+      'page-family': function(){ return {
+        en:{t:'Our family', s:['Scroll down to meet the family who are inviting you.','Don\'t miss <b>Dhun\'s video</b> in the last box. Tap ▶ to play it.','Tap the <b>gold button</b> at the bottom to go to the next page.']},
+        gu:{t:'અમારો પરિવાર', s:['આપને આમંત્રણ આપનાર પરિવારને જાણવા નીચે સ્ક્રોલ કરો.','છેલ્લા બોક્સમાં <b>ધૂનનો વીડિયો</b> જરૂર જુઓ. ચલાવવા ▶ પર ટેપ કરો.','આગળના પેજ પર જવા નીચેના <b>સોનેરી બટન</b> પર ટેપ કરો.']} }; },
+      'page-blessings': function(){ return helpRsvpOn() ? {
+        en:{t:'Please RSVP', s:['For each day, tap <b>Yes</b> or <b>No</b>. If Yes, choose how many guests will come.','Add a note if you like, then tap <b>Submit RSVP</b>.','Venue maps are at the bottom of this page.']},
+        gu:{t:'કૃપા કરી જવાબ આપો', s:['દરેક દિવસ માટે <b>હા</b> અથવા <b>ના</b> પસંદ કરો. હા હોય તો કેટલા મહેમાન આવશે તે પસંદ કરો.','ઈચ્છા હોય તો સંદેશ લખો, પછી <b>RSVP મોકલો</b> પર ટેપ કરો.','સ્થળના નકશા આ પેજના નીચે છે.']} } : {
+        en:{t:'Venue directions', s:['Tap a venue below to open it in Google Maps.']},
+        gu:{t:'સ્થળ', s:['સ્થળ Google Maps માં ખોલવા નીચે તેના નામ પર ટેપ કરો.']} }; }
+    };
+    var helpCurrent = '', helpTimer = null;
+    function helpSeen(k){ try{ return localStorage.getItem('ygHelp:' + k) === '1'; }catch(e){ return false; } }
+    function helpMark(k){ try{ localStorage.setItem('ygHelp:' + k, '1'); }catch(e){} }
+    function helpClose(){
+      var ov = document.getElementById('helpOverlay'); if(!ov) return;
+      ov.classList.remove('show'); setTimeout(function(){ ov.style.display = 'none'; }, 350);
+      if(helpCurrent) helpMark(helpCurrent); helpCurrent = '';
+    }
+    function showHelp(key, force){
+      var fn = HELP[key], ov = document.getElementById('helpOverlay');
+      if(!fn || !ov) return;
+      if(!force && helpSeen(key)) return;
+      var d = fn()[CURRENT_LANG === 'gu' ? 'gu' : 'en'];
+      document.getElementById('helpTitle').textContent = d.t;
+      document.getElementById('helpSteps').innerHTML = d.s.map(function(x){ return '<li>' + x + '</li>'; }).join('');
+      document.getElementById('helpOk').textContent = CURRENT_LANG === 'gu' ? 'સમજાયું' : 'Got it';
+      helpCurrent = key; ov.style.display = 'flex';
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ ov.classList.add('show'); }); });
+    }
+    window.__showHelp = showHelp;
+    function helpKeyNow(){
+      var tl = document.getElementById('tlExperience');
+      if(tl && tl.classList.contains('open')) return 'timeline';
+      var p = document.querySelector('.page.active'); return p ? p.id : '';
+    }
+    (function(){
+      var ok = document.getElementById('helpOk'), ov = document.getElementById('helpOverlay'), hb = document.getElementById('helpBtn');
+      if(ok) ok.addEventListener('click', helpClose);
+      if(ov) ov.addEventListener('click', function(e){ if(e.target === ov) helpClose(); });
+      if(hb) hb.addEventListener('click', function(){ showHelp(helpKeyNow(), true); });
+    })();
+    function helpWhenReady(key, extraDelay){
+      /* wait for the language screen to go away, then show the pop-up */
+      var sp = document.getElementById('langSplash');
+      var visible = sp && getComputedStyle(sp).display !== 'none' && !sp.classList.contains('hide');
+      if(visible){ helpTimer = setTimeout(function(){ helpWhenReady(key, extraDelay); }, 500); return; }
+      helpTimer = setTimeout(function(){ if(helpKeyNow() === key) showHelp(key); }, extraDelay || 0);
+    }
     function showTutorial(pageId){
-      if(tutorialShown[pageId]) return;
-      var key = GUIDE_KEYS[pageId]; if(!key) return;
-      /* wait until the guest has picked a language */
-      var splash = document.getElementById('langSplash');
-      if(splash && getComputedStyle(splash).display !== 'none' && !splash.classList.contains('hide')){
-        activeTutorial.scheduleId = setTimeout(function(){ activeTutorial.scheduleId = null; if(document.querySelector('.page.active') && document.querySelector('.page.active').id === pageId) showTutorial(pageId); }, 400);
-        return;
-      }
-      if(pageId === 'page-blessings'){ var f = document.getElementById('rsvpForm'); if(!(f && f.style.display !== 'none')) key = 'guideMaps'; }
+      if(!HELP[pageId] || tutorialShown[pageId]) return;
       tutorialShown[pageId] = true;
-      clearActiveTutorial();
-      var tip = document.createElement('div');
-      tip.className = 'page-guide'; tip.setAttribute('role', 'status');
-      tip.innerHTML = '<span class="pg-ico">✿</span><span class="pg-txt"></span><button type="button" class="pg-ok"></button>';
-      tip.querySelector('.pg-txt').textContent = t(key);
-      tip.querySelector('.pg-ok').textContent = t('guideOk');
-      document.body.appendChild(tip);
-      activeTutorial.tip = tip;
-      /* sit just above the bottom menu, whatever its height on this phone */
-      var nav = document.getElementById('bottomNav');
-      if(nav && nav.getBoundingClientRect().height){ tip.style.bottom = (window.innerHeight - nav.getBoundingClientRect().top + 10) + 'px'; }
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ tip.classList.add('show'); }); });
-      function hide(){
-        if(!tip.isConnected) return;
-        tip.classList.remove('show');
-        var r = setTimeout(function(){ tip.remove(); if(activeTutorial.tip === tip) activeTutorial.tip = null; }, 450);
-        activeTutorial.timers.push(r);
-      }
-      tip.addEventListener('click', hide);
-      activeTutorial.timers.push(setTimeout(hide, 6500));
+      var hb = document.getElementById('helpBtn'); if(hb) hb.style.display = 'flex';
+      helpWhenReady(pageId, pageId === 'page-intro' ? 4400 : 0);
     }
 
     function setPage(id, isInitial){
