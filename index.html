@@ -1934,7 +1934,7 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
     }
     function loadDriveGallery(){
       if(!GALLERY_URL || !window.fetch) return;
-      fetch(GALLERY_URL + (GALLERY_URL.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now())
+      fetch(GALLERY_URL + (GALLERY_URL.indexOf('?') < 0 ? '?' : '&') + 'side=groom&t=' + Date.now())
         .then(function(r){ return r.json(); })
         .then(function(data){
           var list = (data && data.photos) || [];
