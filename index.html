@@ -571,6 +571,16 @@
     opacity:0; transition:opacity .4s; pointer-events:none; font-family:var(--sans);
   }
   .tutorial-tip.show{opacity:1;}
+  .page-guide{position:fixed; z-index:250; left:50%; bottom:calc(4.9rem + env(safe-area-inset-bottom)); transform:translate(-50%, 12px);
+    width:min(92vw, 23rem); display:flex; align-items:center; gap:.55rem; padding:.6rem .6rem .6rem .8rem;
+    background:var(--gold-light); color:var(--brown-darker); border-radius:10px; box-shadow:0 10px 28px rgba(0,0,0,.45);
+    font-family:var(--sans); font-size:.8rem; line-height:1.4; text-align:left; opacity:0; transition:opacity .4s ease, transform .4s ease; cursor:pointer;}
+  .page-guide.show{opacity:1; transform:translate(-50%, 0);}
+  body.lang-gu .page-guide{font-family:'Noto Sans Gujarati','Shruti','Gujarati Sangam MN',var(--sans); font-size:.82rem;}
+  .page-guide .pg-ico{font-size:1rem; color:var(--brown-darker); opacity:.7; flex-shrink:0;}
+  .page-guide .pg-txt{flex:1; min-width:0;}
+  .page-guide .pg-ok{flex-shrink:0; border:0; border-radius:6px; padding:.4rem .6rem; background:var(--brown-darker); color:var(--gold-light);
+    font:inherit; font-size:.72rem; font-weight:600; cursor:pointer; white-space:nowrap;}
   .tutorial-tip::after{content:''; position:absolute; bottom:-.4rem; left:50%; transform:translateX(-50%); border:.4rem solid transparent; border-top-color:var(--gold-light);}
   .tutorial-tip.below::after{bottom:auto; top:-.4rem; border-top-color:transparent; border-bottom-color:var(--gold-light);}
 
@@ -1115,7 +1125,13 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
     evNameGrandDinner:{en:'Grand Dinner', gu:'ભવ્ય સ્વરુચિ ભોજન'},
     evSubGrandDinner:{en:'A grand royal buffet filled with gourmet delights, endless laughter, and high-energy toasts!', gu:'વિવિધ અદ્ભૂત વાનગીઓની મિજબાની સાથે ભવ્ય રાત્રિ ભોજનની મહેફિલ'},
     tapContinue:{en:'Tap to continue', gu:'આગળ વધવા ટેપ કરો'},
-    tapDragScratch:{en:'Tap and drag to scratch', gu:'ખંજવાળવા માટે ટેપ કરી ખેંચો'},
+    guideIntro:{en:'Welcome! Scroll down to read your invitation, then tap “Meet the Bride and Groom”.', gu:'સ્વાગત છે! આમંત્રણ વાંચવા નીચે સ્ક્રોલ કરો, પછી “વર-કન્યાને મળો” પર ટેપ કરો.'},
+    guideCouple:{en:'Meet Yash and Nirvi, and scroll down to see their photos.', gu:'યશ અને નિર્વીને મળો, અને તેમના ફોટા જોવા નીચે સ્ક્રોલ કરો.'},
+    guideTimeline:{en:'Rub your finger over each card to reveal the day, then tap “Click to See Event Details”.', gu:'દરેક કાર્ડ પર આંગળી ફેરવો એટલે દિવસ દેખાશે, પછી “કાર્યક્રમની વિગતો જોવા ક્લિક કરો” પર ટેપ કરો.'},
+    guideFamily:{en:'Meet our families. Scroll down to see everyone, and don’t miss Dhun’s video at the end.', gu:'અમારા પરિવારને મળો. સૌને જોવા નીચે સ્ક્રોલ કરો, અને છેલ્લે ધૂનનો વીડિયો જરૂર જુઓ.'},
+    guideRsvp:{en:'Let us know if you can come, then tap a venue for directions.', gu:'આપ પધારશો કે નહીં તે જણાવો, પછી રસ્તો જોવા સ્થળ પર ટેપ કરો.'},
+    guideMaps:{en:'Tap a venue to open directions in Google Maps.', gu:'રસ્તો જોવા માટે સ્થળ પર ટેપ કરો, Google Maps ખુલશે.'},
+    guideOk:{en:'Got it', gu:'સમજાયું'},
     gbPrefix:{en:'Invited: ', gu:'આમંત્રિત: '},
     gb1:{en:'Invited: <b class="gc">1 guest</b>', gu:'આમંત્રિત: <b class="gc">૧ મહેમાન</b>'},
     gb2:{en:'Invited: <b class="gc">2 members</b> of your family', gu:'આમંત્રિત: <b class="gc">આપ બન્ને</b>'},
@@ -2117,65 +2133,38 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
       activeTutorial.timers = [];
       if(activeTutorial.tip){ activeTutorial.tip.remove(); activeTutorial.tip = null; }
     }
+    var GUIDE_KEYS = {'page-intro':'guideIntro','page-bride-groom':'guideCouple','page-itinerary':'guideTimeline','page-family':'guideFamily','page-blessings':'guideRsvp'};
     function showTutorial(pageId){
       if(tutorialShown[pageId]) return;
-      if(pageId === 'page-itinerary') return; /* no scratch hint on the timeline page (removed on request) */
-      var anchor = null;
-      if(pageId === 'page-intro') anchor = document.getElementById('toBrideGroomBtn');
-      if(pageId === 'page-bride-groom') anchor = document.getElementById('toNextFromCouple');
-      if(pageId === 'page-family') anchor = document.getElementById('toBlessBtn');
-      if(pageId === 'page-itinerary') anchor = document.getElementById('d1ScratchWrap') || document.getElementById('d2ScratchWrap');
-      if(!anchor) return;
+      var key = GUIDE_KEYS[pageId]; if(!key) return;
+      /* wait until the guest has picked a language */
+      var splash = document.getElementById('langSplash');
+      if(splash && getComputedStyle(splash).display !== 'none' && !splash.classList.contains('hide')){
+        activeTutorial.scheduleId = setTimeout(function(){ activeTutorial.scheduleId = null; if(document.querySelector('.page.active') && document.querySelector('.page.active').id === pageId) showTutorial(pageId); }, 400);
+        return;
+      }
+      if(pageId === 'page-blessings'){ var f = document.getElementById('rsvpForm'); if(!(f && f.style.display !== 'none')) key = 'guideMaps'; }
       tutorialShown[pageId] = true;
-
-      function paint(){
-        clearActiveTutorial();
-        var tip = document.createElement('div');
-        tip.className = 'tutorial-tip';
-        tip.textContent = (pageId === 'page-itinerary') ? t('tapDragScratch') : t('tapContinue');
-        document.body.appendChild(tip);
-        activeTutorial.tip = tip;
-        var rect = anchor.getBoundingClientRect();
-        var tipWidth = 200; /* matches max-width in CSS, used only for clamping math */
-        var left = Math.min(
-          Math.max(8, rect.left + rect.width/2 - tipWidth/2),
-          window.innerWidth - tipWidth - 8
-        );
-        var top = rect.top - 54;
-        var placedAbove = true;
-        if(top < 8 || pageId === 'page-itinerary'){ top = rect.bottom + 10; placedAbove = false; } /* itinerary: below the card so the guest-count line above stays readable */
-        tip.classList.toggle('below', !placedAbove);
-        tip.style.left = left + 'px';
-        tip.style.top = top + 'px';
-        requestAnimationFrame(function(){ tip.classList.add('show'); });
-        var hideId = setTimeout(function(){
-          tip.classList.remove('show');
-          var removeId = setTimeout(function(){
-            tip.remove();
-            if(activeTutorial.tip === tip) activeTutorial.tip = null;
-          }, 500);
-          activeTutorial.timers.push(removeId);
-        }, 3600);
-        activeTutorial.timers.push(hideId);
+      clearActiveTutorial();
+      var tip = document.createElement('div');
+      tip.className = 'page-guide'; tip.setAttribute('role', 'status');
+      tip.innerHTML = '<span class="pg-ico">✿</span><span class="pg-txt"></span><button type="button" class="pg-ok"></button>';
+      tip.querySelector('.pg-txt').textContent = t(key);
+      tip.querySelector('.pg-ok').textContent = t('guideOk');
+      document.body.appendChild(tip);
+      activeTutorial.tip = tip;
+      /* sit just above the bottom menu, whatever its height on this phone */
+      var nav = document.getElementById('bottomNav');
+      if(nav && nav.getBoundingClientRect().height){ tip.style.bottom = (window.innerHeight - nav.getBoundingClientRect().top + 10) + 'px'; }
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ tip.classList.add('show'); }); });
+      function hide(){
+        if(!tip.isConnected) return;
+        tip.classList.remove('show');
+        var r = setTimeout(function(){ tip.remove(); if(activeTutorial.tip === tip) activeTutorial.tip = null; }, 450);
+        activeTutorial.timers.push(r);
       }
-
-      /* only show the hint once its target is actually on screen — on a
-         small phone the anchor may start below the fold */
-      var rect0 = anchor.getBoundingClientRect();
-      var alreadyVisible = rect0.top < window.innerHeight && rect0.bottom > 0;
-      if(alreadyVisible){
-        paint();
-      } else if(typeof IntersectionObserver !== 'undefined'){
-        var io = new IntersectionObserver(function(entries){
-          if(entries[0].isIntersecting){
-            io.disconnect();
-            if(activeTutorial.observer === io) activeTutorial.observer = null;
-            paint();
-          }
-        }, {threshold:0.4});
-        activeTutorial.observer = io;
-        io.observe(anchor);
-      }
+      tip.addEventListener('click', hide);
+      activeTutorial.timers.push(setTimeout(hide, 6500));
     }
 
     function setPage(id, isInitial){
