@@ -2045,7 +2045,7 @@ Yash&#9;family&#9;family&#9;all the functions&#9;9867125887"></textarea>
     /* RSVP: opens WhatsApp to the family member who invited this guest (link carries &r=<number>) */
     var pRsvp = (params.get('r') || '').replace(/[^0-9]/g, '');
     /* Paste the Google Apps Script web-app URL (ends in /exec) between the quotes to record every RSVP in the Sheet. */
-    var RSVP_URL = ''; /* GROOM SIDE: paste the groom Sheet's Apps Script /exec URL here */
+    var RSVP_URL = 'https://script.google.com/macros/s/AKfycbwH_y7Av4HBDsYBl-CwKV32fFrO5HvwNfjbwMTV3Ec9ehhA4OJZ1RlRKjlYUL9zjDl7/exec';
     var rsvpWaOk = /^[0-9]{10,15}$/.test(pRsvp);
     var rsvpOn = !!RSVP_URL || rsvpWaOk;
     function rsvpMax(q){ var v = parseInt(q, 10); return (v > 0 && String(v) === String(q)) ? v : 8; }
